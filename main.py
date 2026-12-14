@@ -34,9 +34,10 @@ def output_path() -> Path:
 
 
 def write_entry(path: Path | None = None) -> Path:
+    """Write the validated line exactly as judged: no trailing newline."""
     target = output_path() if path is None else path
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(validate(LINE), encoding="utf-8")
+    target.write_bytes(validate(LINE).encode("utf-8"))
     return target
 
 
